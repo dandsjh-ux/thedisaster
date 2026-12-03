@@ -50,7 +50,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Sego
 #ex h2{margin:4px 0 6px;font-size:21px;color:#ffe3a3}
 #ex p{margin:0;font-size:clamp(16px,1.9vw,19px);line-height:1.45}
 #ex .nb{margin-top:8px;font-size:13px;color:#9fd49f;letter-spacing:.08em}
-#pause{display:none;z-index:9;background:rgba(0,0,0,.7);align-items:center;justify-content:center;font:700 34px/1 sans-serif;letter-spacing:.3em}
+#pause{display:none;z-index:9;background:rgba(0,0,0,.7);flex-direction:column;gap:26px;align-items:center;justify-content:center;font:700 34px/1 sans-serif;letter-spacing:.3em;pointer-events:auto;cursor:pointer}
+#pause small{font:400 15px/1.4 sans-serif;letter-spacing:.06em;color:#cfc3b2;text-align:center;padding:0 20px}
 #title,#end{position:fixed;inset:0;z-index:10;overflow:auto;cursor:default}
 #title{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 120%,#5a2e14 0%,#1a0e08 45%,#050302 100%)}
 #title .in{max-width:680px;padding:28px;text-align:center}
@@ -95,7 +96,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Sego
 <div id="ex" class="card"><h3>CLUE</h3><h2></h2><p></p><div class="nb">✓ Added to your notebook</div></div>
 <div id="flash" class="ov"></div>
 <div id="black" class="ov"><h1>THE DISASTER</h1></div>
-<div id="pause" class="ov">PAUSED</div>
+<div id="pause" class="ov">PAUSED<button id="resume" class="btn big" type="button">RESUME</button><small>Click anywhere, or press P, Space or Esc</small></div>
 <div id="title">
   <div class="ash" id="ashT"></div>
   <div class="in">
@@ -975,9 +976,14 @@ const xh = $('#xh');
 function setMouse(e) { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = -(e.clientY / innerHeight * 2 - 1); xh.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }
 addEventListener('pointermove', setMouse);
 canvas.addEventListener('pointerdown', (e) => { setMouse(e); if (!started || paused || locked) return; updateHover(); onClick(); });
-addEventListener('keydown', (e) => { if ((e.key === 'p' || e.key === 'P') && started) togglePause(); });
+addEventListener('keydown', (e) => {
+  if (!started || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const isP = e.code === 'KeyP' || e.key === 'p' || e.key === 'P';
+  if (isP || (paused && (e.code === 'Space' || e.key === 'Escape' || e.key === 'Enter'))) { e.preventDefault(); togglePause(); }
+});
+$('#pause').addEventListener('click', () => { if (paused) togglePause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && started && !paused) togglePause(); });
-function togglePause() { paused = !paused; $('#pause').style.display = paused ? 'flex' : 'none'; if (ac) paused ? ac.suspend() : ac.resume(); }
+function togglePause() { paused = !paused; $('#pause').style.display = paused ? 'flex' : 'none'; if (!paused && document.activeElement) document.activeElement.blur(); if (ac) (paused ? ac.suspend() : ac.resume()).catch(() => {}); }
 function updateHover() {
   ray.setFromCamera(mouse, camera); hover = null;
   const list = doorArmed ? interactives.concat([door]) : interactives;
