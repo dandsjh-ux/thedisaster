@@ -4,7 +4,7 @@
  { "id": "n_glove", "who": "narrator", "text": "[somber] Look at your right hand. A heavy metal glove is fixed to it, glowing a soft blue. It hums, almost as if it is alive. [pause] Where did it come from? [pause] The door is jammed. Click on the door to try the glove." },
  { "id": "n_chair", "who": "narrator", "text": "The door is blasted off its hinges. That glove is powerful. Far too powerful for a patient. [pause] A robot wheelchair rolls in, lifts you up, and carries you out into the dark corridor." },
  { "id": "n_corridor", "who": "narrator", "text": "[somber] The corridor is empty. Beds have been left in a line. Paper face masks are scattered across the floor. A sign on the doors says: Quarantine. Keep out. [pause] Quarantine means keeping sick people away from everyone else." },
- { "id": "n_band", "who": "narrator", "text": "There is a plastic band around your wrist. It says: Patient Zero. [pause] When a disease spreads, Patient Zero is the very first person to catch it." },
+ { "id": "n_band", "who": "narrator", "text": "There is a plastic band around your wrist. It says: Patient Zero." },
  { "id": "q_disease", "who": "narrator", "text": "[thoughtful] So, what do you think? Did a terrible disease sweep through this city?", "choices": ["A disease", "Something else", "Not sure yet"] },
  { "id": "ack_a", "who": "narrator", "text": "Hmm. Keep that idea in mind... and keep looking for clues." },
  { "id": "ack_b", "who": "narrator", "text": "Interesting. Hold on to that thought." },
