@@ -1,0 +1,4 @@
+audio-raw/
+.claude/
+*.pcm
+node_modules/
